@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATAK 6</title>
+<meta name="description" content="Atakan için yapılmış ücretsiz banka soygunu oyunu. 26.12.2026 00:00'da çıkıyor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATAK 6">
+<meta property="og:description" content="Atakan için yapılmış ücretsiz banka soygunu oyunu.">
+<meta property="og:url" content="https://ahmetsaitgecit0404-boop.github.io/atak6/">
+<meta property="og:image" content="https://ahmetsaitgecit0404-boop.github.io/atak6/medya/paylasim.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8c4ae">
+<link rel="icon" href="medya/ikon.png" type="image/png">
+<link rel="apple-touch-icon" href="medya/ikon.png">
+<link rel="preload" href="medya/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Overpass;font-weight:500;font-display:swap;src:url(medya/overpass-medium.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:900;font-display:swap;src:url(medya/overpass-black.woff2) format("woff2")}
+:root{--gok:#f8c4ae;--acik:#ffe3d4;--gece:#2a1240;--soluk:#5d3b62;--levha:#0a5f49;--levha2:#0d7459;--sari:#ffc83d;--pembe:#d81f7a;--kenar:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gok);color:var(--gece);font:500 clamp(1.05rem,.98rem + .3vw,1.22rem)/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:4px solid var(--gece);outline-offset:4px;border-radius:6px}
+h2,h3,p,ol,dl,figure{margin:0}
+h2{font-weight:900;font-size:clamp(2.3rem,1.4rem + 4.2vw,5rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h3{font-weight:900;font-size:clamp(1.35rem,1.1rem + .9vw,1.9rem);line-height:1.1;letter-spacing:-.02em}
+
+/* giriş */
+.giris{position:relative;min-height:min(100svh,1080px);display:grid;align-items:end;overflow:hidden;background:#9fb6cf}
+.giris>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 30%}
+.on{position:relative;justify-self:end;width:min(46vw,620px);margin:0 var(--kenar) clamp(36px,6vh,84px) 0;display:grid;justify-items:center;gap:clamp(18px,3vh,34px)}
+.on .logo{width:min(100%,56vh);height:auto}
+h1{margin:0;line-height:0}
+
+/* levha: indirme düğmesi */
+.levha{display:inline-block;text-decoration:none;color:#fff;max-width:100%}
+.levha .cikis{display:block;width:max-content;margin-left:auto;margin-right:22px;padding:7px 16px 5px;background:var(--levha);border:3px solid #fff;border-bottom:0;border-radius:10px 10px 0 0;box-shadow:0 0 0 3px var(--levha);font-weight:900;font-size:1.05rem;line-height:1.1;letter-spacing:.02em}
+.levha .govde{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 26px;align-items:center;padding:18px 24px 15px 26px;background:var(--levha);border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 3px var(--levha)}
+.levha b{font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.5vw,2.5rem);line-height:1.05;letter-spacing:-.02em}
+.levha small{font-size:1.02rem;line-height:1.3}
+.levha svg{grid-row:1/3;grid-column:2;width:clamp(40px,4.4vw,58px);height:auto}
+a.levha:hover .govde,a.levha:hover .cikis{background:var(--levha2);box-shadow:0 0 0 3px var(--levha2)}
+a.levha:active{transform:translateY(2px)}
+.sonra{display:none}
+.acik .sonra{display:revert}
+.acik .once{display:none}
+
+/* söz */
+.soz{padding:clamp(56px,10vh,120px) var(--kenar);max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,5vw,90px);align-items:end}
+.soz p{max-width:36em}
+
+/* fragman */
+.film{background:var(--gece);color:#fff;padding:clamp(18px,3vw,44px) 0}
+.film video{width:min(100%,calc(86svh*1.6));aspect-ratio:16/10;margin:auto;background:#000}
+
+/* sahneler */
+.sahneler{padding:clamp(56px,10vh,120px) var(--kenar);max-width:1700px;margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,5vw,72px) clamp(18px,2.4vw,40px)}
+.sahneler figure:nth-of-type(1){grid-column:1/9}
+.sahneler figure:nth-of-type(2){grid-column:9/13;align-self:end}
+.sahneler figure:nth-of-type(3){grid-column:1/6;align-self:end}
+.sahneler figure:nth-of-type(4){grid-column:6/13}
+.sahneler img{width:100%;height:auto;border-radius:6px}
+.sahneler figure:nth-of-type(2) img{aspect-ratio:4/5;object-fit:cover;object-position:46% 50%}
+.sahneler figure:nth-of-type(3) img{aspect-ratio:1;object-fit:cover;object-position:62% 50%}
+figcaption{padding-top:14px;max-width:34em}
+figcaption h3{margin-bottom:4px}
+
+/* kadro */
+.kadro{background:var(--acik);padding:clamp(56px,10vh,120px) 0 clamp(50px,8vh,100px)}
+.kadro h2{padding:0 var(--kenar);max-width:1700px;margin:0 auto clamp(26px,4vw,52px)}
+.kisiler{list-style:none;margin:0 auto;padding:0 var(--kenar);max-width:1700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.kisiler img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:14px}
+.kisiler p{font-size:1.02rem;line-height:1.45;max-width:22em}
+
+/* indir */
+.indir{padding:clamp(56px,10vh,120px) var(--kenar);max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,6vw,100px)}
+.indir h2{margin-bottom:28px}
+.indir ol{padding:0;margin:34px 0 0;list-style:none;counter-reset:a;display:grid;gap:14px}
+.indir li{counter-increment:a;display:grid;grid-template-columns:2.1rem 1fr}
+.indir li::before{content:counter(a);font-weight:900}
+.not{font-size:1rem;line-height:1.5;color:var(--soluk);margin-top:22px;max-width:36em}
+.tuslar h3{margin-bottom:14px}
+.tuslar dl{display:grid;grid-template-columns:max-content 1fr;gap:0 22px}
+.tuslar dt,.tuslar dd{margin:0;padding:9px 0 7px;border-top:2px solid rgba(42,18,64,.16);line-height:1.35}
+.tuslar dt{font-weight:900}
+
+footer{background:var(--gece);color:#f3dfe6;padding:clamp(40px,7vh,80px) var(--kenar)}
+footer>div{max-width:1500px;margin:auto;display:grid;grid-template-columns:auto 1fr;gap:28px clamp(28px,5vw,80px);align-items:start}
+footer img{width:clamp(96px,11vw,150px);height:auto}
+footer p{max-width:62em;font-size:1rem;line-height:1.55}
+footer p+p{margin-top:12px}
+footer .ad{font-size:1.25rem;color:#fff}
+footer :focus-visible,.film :focus-visible{outline-color:var(--sari)}
+
+@media (max-width:860px){
+  .giris{min-height:0;display:block;background:none;overflow:visible}
+  .giris>picture img{position:static;height:auto;aspect-ratio:4/5;max-height:72svh;object-position:50% 20%}
+  .on{width:auto;margin:-27vw var(--kenar) 0;gap:20px}
+  .on .logo{width:min(66vw,340px)}
+  .soz,.indir{grid-template-columns:minmax(0,1fr)}
+  .sahneler{grid-template-columns:minmax(0,1fr)}
+  .sahneler figure:nth-of-type(n){grid-column:1}
+  .sahneler figure:nth-of-type(n) img{aspect-ratio:16/10;object-fit:cover}
+  .kisiler{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  footer>div{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="giris">
+  <picture>
+    <source media="(max-width:860px)" srcset="medya/giris-dik.webp">
+    <img src="medya/giris.webp" width="1920" height="1080" alt="Atakan sahilde el sallıyor, arkasında yeşil kamyonet ve deniz var" fetchpriority="high">
+  </picture>
+  <div class="on">
+    <h1><img class="logo" src="medya/logo.webp" width="800" height="821" alt="ATAK 6"></h1>
+    <a class="levha" href="#fragman" data-levha>
+      <span class="cikis">ÇIKIŞ 6</span>
+      <span class="govde">
+        <b class="once">26 Aralık 00:00</b><b class="sonra">Oyunu indir</b>
+        <small class="once" data-kalan>Bu gece yayında</small><small class="sonra">Ücretsiz, Windows, <span data-boy>5,6 GB</span></small>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38 36 12M17 10h21v21" fill="none" stroke="#fff" stroke-width="7"/></svg>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="soz">
+  <h2>Atakan, Lusiye ve bir banka.</h2>
+  <p>Atakan için yaptığım bir oyun bu. Vay City'de bir soygun planlıyorsun, plan tutmuyor, gerisi kaçış. Bitirince şehir sana kalıyor, istediğin gibi gez.</p>
+</section>
+
+<section class="film" id="fragman" aria-label="Fragman">
+  <video controls preload="none" playsinline poster="medya/fragman.jpg" aria-label="ATAK 6 fragmanı"><source src="medya/fragman.mp4" type="video/mp4"></video>
+</section>
+
+<section class="sahneler" aria-label="Oyundan sahneler">
+  <figure><img src="medya/kasa.webp" width="1600" height="900" loading="lazy" alt="Atakan açılan kasanın önünde, yerde paralar"><figcaption><h3>Geçiren Bank</h3><p>Müdürden şifreyi nazikçe iste ya da tehdit et. Kapı yine de patlıyor.</p></figcaption></figure>
+  <figure><img src="medya/pusu.webp" width="1600" height="900" loading="lazy" alt="Atakan siperden ateş ediyor"><figcaption><h3>Çatışma</h3><p>Siper al, omuz değiştir, sıkışınca zamanı yavaşlat.</p></figcaption></figure>
+  <figure><img src="medya/kovalama.webp" width="1600" height="900" loading="lazy" alt="Atakan kamyonetin kasasında, iki yanında polis arabaları"><figcaption><h3>Kamyonetin kasası</h3><p>Lusiye sürüyor, sen arkadan sıkıyorsun. Düşersen tutun, tuşa bas.</p></figcaption></figure>
+  <figure><img src="medya/helikopter.webp" width="1600" height="900" loading="lazy" alt="Atakan helikopterin kapısından başka bir helikoptere ateş ediyor"><figcaption><h3>Helikopter</h3><p>Kapıdan ateş et ya da dışarı tutun, denizin üstünde sarkarak vur.</p></figcaption></figure>
+</section>
+
+<section class="kadro">
+  <h2>Kimler var</h2>
+  <ul class="kisiler">
+    <li><img src="medya/k-atakan.webp" width="720" height="900" loading="lazy" alt="Oyundaki Atakan"><h3>Atakan</h3><p>Yirmi dakika geç kaldı, trafik vardı. Yürüyerek geldi.</p></li>
+    <li><img src="medya/k-lusiye.webp" width="720" height="900" loading="lazy" alt="Oyundaki Lusiye"><h3>Lusiye</h3><p>Planı o yaptı, kamyoneti o sürüyor. Payı da ona göre istiyor.</p></li>
+    <li><img src="medya/k-mustafa.webp" width="720" height="900" loading="lazy" alt="Oyundaki Mustafa abi"><h3>Mustafa abi</h3><p>Eski dost. Silahları o veriyor, fiş kesmiyor.</p></li>
+    <li><img src="medya/k-fanius.webp" width="720" height="900" loading="lazy" alt="Oyundaki Fanius abi"><h3>Fanius abi</h3><p>Helikopter onun. Çizik görmek istemiyor.</p></li>
+  </ul>
+</section>
+
+<section class="indir" id="indir">
+  <div>
+    <h2>İndir</h2>
+    <a class="levha" href="#fragman" data-levha>
+      <span class="cikis">ÇIKIŞ 6</span>
+      <span class="govde">
+        <b class="once">26 Aralık 00:00</b><b class="sonra">Oyunu indir</b>
+        <small class="once" data-kalan>Bu gece yayında</small><small class="sonra">Ücretsiz, Windows, <span data-boy>5,6 GB</span></small>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38 36 12M17 10h21v21" fill="none" stroke="#fff" stroke-width="7"/></svg>
+      </span>
+    </a>
+    <ol>
+      <li><span>Zip'i indir, bir klasöre çıkar. Zipin içinden açma, çalışmaz.</span></li>
+      <li><span>ATAK6.exe'ye çift tıkla. Windows uyarı verirse "Ek bilgi", sonra "Yine de çalıştır" de. İlk açılış biraz sürer.</span></li>
+      <li><span>Kasarsa Ayarlar'dan kaliteyi düşür.</span></li>
+    </ol>
+    <p class="not">64 bit Windows 10 ya da 11, DirectX 12 destekleyen ekran kartı ve 16 GB bellek lazım. RTX 5060'lı bir dizüstünde yaptım, zayıf kartta denemedim.</p>
+    <p class="not">Kan, şiddet ve küfür var. Küfürlü konuşma Ayarlar'dan kapanıyor. Hata görürsen Instagram'dan <a href="https://www.instagram.com/ahmetsaitnt/" rel="noopener">ahmetsaitnt</a> hesabına yaz.</p>
+  </div>
+  <div class="tuslar">
+    <h3>Tuşlar</h3>
+    <dl>
+      <dt>W A S D</dt><dd>Yürü, arabada sür</dd>
+      <dt>Shift</dt><dd>Koş</dd>
+      <dt>C</dt><dd>Eğil</dd>
+      <dt>Sağ tık, sol tık</dt><dd>Nişan al, ateş et</dd>
+      <dt>Q</dt><dd>Omuz değiştir</dd>
+      <dt>R</dt><dd>Şarjör değiştir</dd>
+      <dt>F</dt><dd>Zamanı yavaşlat</dd>
+      <dt>Tab</dt><dd>Silah çarkı</dd>
+      <dt>E</dt><dd>Al, bin, in, helikopterde tutun</dd>
+      <dt>H</dt><dd>Görevi göster</dd>
+    </dl>
+    <p class="not">Xbox ve PlayStation koluyla da oynanıyor.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <img src="medya/logo.webp" width="800" height="821" loading="lazy" alt="">
+    <div>
+      <p class="ad">Yapan: AHMET SAİT GECİT, Enis Cherryson Studio</p>
+      <p>Instagram: <a href="https://www.instagram.com/ahmetsaitnt/" rel="noopener">ahmetsaitnt</a>, <a href="https://www.instagram.com/enischerrysonofficial/" rel="noopener">enischerrysonofficial</a></p>
+      <p>Bu bir hayran oyunu. Satılmıyor, başka bir oyunun ya da firmanın parçası değil. Konuşma sesleri yapay zekâyla üretildi.</p>
+      <p>Müzik (Pixabay): Dark Synthwave, Synthwave Pop, Cyberpunk Music, Retro Music (Kulakovka), Titanium Core (GreenRocketAudio). Şehir ve öteki kaynakların listesi oyunun klasöründe.</p>
+      <p>Unreal Engine ile yapıldı. Unreal, Epic Games'in ABD ve başka ülkelerdeki tescilli markasıdır.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var indir = "https://drive.google.com/open?id=1UKhhUTOnyqUhoAIZILbNCGdufzZDP7H1", cikis = Date.parse("2026-12-26T00:00:00+03:00"), kok = document.documentElement;
+  function bak(){
+    var k = cikis - Date.now();
+    if(k <= 0){
+      kok.classList.add("acik");
+      document.querySelectorAll("[data-levha]").forEach(function(a){ a.href = indir; });
+      return;
+    }
+    var d = Math.ceil(k / 60000), s = Math.floor(d / 60), m = d % 60;
+    document.querySelectorAll("[data-kalan]").forEach(function(e){ e.textContent = (s ? s + " saat " : "") + (m ? m + " dakika " : "") + "kaldı"; });
+    setTimeout(bak, Math.min(k, 15000));
+  }
+  bak();
+})();
+</script>
+</body>
+</html>
